@@ -1,41 +1,129 @@
-/* ---------- Page ---------- */
+/* ==========================================================
+   Rishi Tea & Botanicals Rebrand Project
+   Table of contents
+     1. Page
+     2. Home page
+     3. Inner pages (all pages except the home page)
+     4. Title and sub navigation
+     5. Navigation
+     6. Drop-down menu
+     7. Home page cards
+     8. Green content panel
+     9. Section titles and text
+    10. Layout rows and columns
+    11. Pictures, cards, and carousels
+    12. Color palette
+    13. Typography and brand elements
+    14. About page
+    15. Next and scroll up buttons
+   ========================================================== */
+
+
+/* ---------- 1. Page ---------- */
 
 body {
   /* Colors from the Figma file */
   --purple: #672847;
   --cream: #F7F0E4;
+  --dark: #222010;
+  --green: #6D6F2F;
+  --light-green: #C0C3A4;
   --blue: #05515C;
+  --light-blue: #ABBBBC;
+  --orange: #A95325;
+  --light-purple: #C4A2AC;
   --black: #000000;
 
   margin: 0;
+  font-family: "inclusive sans";
+}
+
+
+/* ---------- 2. Home page ---------- */
+
+.home-page {
   min-height: 1016px;
-  font-family: "Oso Sans", Arial, sans-serif;
+  background-color: var(--purple);
 
   /* Three background layers, top to bottom: leaf, swirl, tea field photo */
-  background-color: var(--purple);
-  background-image: url(images/Elements_Leaf.svg), url(images/Elements_Swirl.svg), url(images/Rectangle_41.jpg);
+background-image: url("images/Elements_Leaf.svg"), url("images/Elements_Swirl.svg"), url("images/tea-field.jpg");
   background-repeat: no-repeat;
   background-position: -220px 555px, 487px 250px, center;
   background-size: 607px 689px, 1331px 1069px, cover;
   background-blend-mode: normal, normal, soft-light;
 }
 
-
-/* ---------- Title ---------- */
-
 .site-title {
   margin: 0;
   padding: 33px 0 0 77px;
-  font-family: "Oso Serif", Georgia, serif;
+  font-family: "oso-serif";
   font-size: 50px;
   font-weight: 700;
   line-height: 75px;
-  letter-spacing: -1px;
+  letter-spacing: -0.55px;
   color: var(--cream);
 }
 
 
-/* ---------- Navigation ---------- */
+/* ---------- 3. Inner pages ---------- */
+
+.inner-page {
+  min-width: 1512px;
+  background-color: var(--cream);
+  background-repeat: no-repeat;
+  background-position: 487px 250px;
+  background-size: 1331px 1069px;
+}
+
+
+/* ---------- 4. Title and sub navigation ---------- */
+
+.page-title {
+  margin: 0;
+  padding: 53px 0 0 181px;
+  font-family: "oso-serif";
+  font-variation-settings: "wdth" 70, "wght" 200;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 75px;
+  letter-spacing: -0.55px;
+  color: var(--black);
+}
+
+/* Row of purple buttons that jump to a section on the page */
+.sub-nav {
+  display: flex;
+  gap: 41px;
+  margin: 14px 0 32px 0;
+  padding: 0 0 0 181px;
+  list-style: none;
+}
+
+.sub-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 174px;
+  height: 58px;
+  padding: 0 20px;
+  border-radius: 20px;
+  background-color: var(--purple);
+  color: var(--cream);
+  font-family: "Inclusive Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.18px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Hover: the button turns blue and gets rounder */
+
+
+
+/* ---------- 5. Navigation ---------- */
 
 .site-nav {
   height: 142px;
@@ -73,31 +161,38 @@ body {
   color: var(--black);
   font-size: 20px;
   font-weight: 600;
+  letter-spacing: -0.22px;
   text-decoration: none;
 }
 
-/* Hover: the button turns blue and its corners go square */
+/* The button for the page you are on stays orange */
+.current-page {
+  background-color: var(--orange);
+  color: var(--cream);
+}
+
+/* Hover: the button turns orange and only its top corners stay rounded */
 .nav-item:hover .nav-link {
-  border-radius: 0;
-  background-color: var(--blue);
+  border-radius: 20px 20px 0 0;
+  background-color: var(--orange);
   color: var(--cream);
 }
 
 
-/* ---------- Drop-down menu ---------- */
+/* ---------- 6. Drop-down menu ---------- */
 
 .dropdown {
   display: none;
   position: absolute;
   top: 58px;
   left: 0;
-  width: 153px;
+  width: 150px;
   margin: 0;
-  padding: 5px 0 6px 21px;
+  padding: 5px 0 4px 24px;
   list-style: disc;
-  border-bottom: 6px solid var(--blue);
+  border-bottom: 6px solid var(--orange);
   background-color: var(--cream);
-  font-family: "Inclusive Sans", Arial, sans-serif;
+  font-family: "inclusive sans";
   font-size: 16px;
   font-weight: 500;
   white-space: nowrap;
@@ -116,7 +211,7 @@ body {
 }
 
 
-/* ---------- Cards ---------- */
+/* ---------- 7. Home page cards ---------- */
 
 .card-list {
   display: flex;
@@ -129,10 +224,770 @@ body {
   list-style: none;
 }
 
-.card-image {
+.home-card {
   display: block;
+  position: relative;
   width: 365px;
   height: 244px;
+  overflow: hidden;
   border-radius: 20px;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+/* Color layer and title, hidden until hover */
+.card-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-family: "Oso Serif", Georgia, serif;
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Each color is about 82% opaque so the image shows through */
+.card-logo .card-label {
+  background-color: rgba(103, 40, 71, 0.82);   /* purple */
+}
+
+.card-ideation .card-label {
+  background-color: rgba(109, 111, 47, 0.82);  /* green */
+}
+
+.card-application .card-label {
+  background-color: rgba(169, 83, 37, 0.82);   /* orange */
+}
+
+.card-rationale .card-label {
+  background-color: rgba(5, 81, 93, 0.82);     /* blue */
+}
+
+/* Show on mouse hover or keyboard focus */
+.home-card:hover .card-label,
+.home-card:focus-visible .card-label {
+  opacity: 1;
+}
+
+
+/* ---------- 8. Green content panel ---------- */
+
+.panel {
+  box-sizing: border-box;
+  width: 1325px;
+  margin: 0 0 0 94px;
+  padding: 19px 37px 80px 37px;
+  background-color: var(--light-green);
+}
+
+.section {
+  margin-bottom: 70px;
+}
+
+
+/* ---------- 9. Section titles and text ---------- */
+
+/* Big italic heading with a dotted line running to the right */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  margin: 0;
+  font-family: "oso serif";
+  font-size: 38px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 57px;
+  letter-spacing: -0.42px;
+  color: var(--black);
+}
+
+.dotted-line {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: 25px;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.subheading {
+  margin: 16px 0 8px 0;
+  font-family: "oso sans";
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 42px;
+  letter-spacing: -0.31px;
+  color: var(--purple);
+}
+
+.copy {
+  margin: 0 0 16px 0;
+  font-family: "inclusive sans";
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.18px;
+  color: var(--black);
+}
+
+.narrow-text {
+  max-width: 510px;
+}
+
+.caption {
+  margin: 8px 0 0 0;
+  text-align: center;
+}
+
+/* Text that sits a little to the right of the section heading */
+.section-body {
+  padding-left: 47px;
+}
+
+
+/* ---------- 10. Layout rows and columns ---------- */
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 84px;
+  margin-bottom: 30px;
+  padding-left: 47px;
+}
+
+.column {
+  flex: 1;
+  min-width: 0;
+}
+
+.column-wide {
+  flex: 1.4;
+}
+
+
+/* ---------- 11. Pictures, cards, and carousels ---------- */
+
+.picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+.picture-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.figure {
+  margin: 0;
+}
+
+.product-pictures {
+  display: flex;
+  gap: 12px;
+}
+
+.image-card {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+  background-color: var(--cream);
+}
+
+/* Cream boxes */
+.card {
+  box-sizing: border-box;
+  padding: 10px 11px;
+  background-color: var(--cream);
+}
+
+.card-row {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 30px;
+}
+
+.card-row .card {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 115px;
+}
+
+/* Logo Rationale cards */
+.rationale-card {
+  width: 490px;
+  min-height: 377px;
+}
+
+.rationale-card .subheading {
+  margin: 0;
+}
+
+.rationale-card .rationale-picture {
+  width: 206px;
+  height: 201px;
+  margin: 36px 0 27px 49px;
+  object-fit: contain;
+}
+
+.rationale-card .rationale-text {
+  max-width: 430px;
+  margin: 0 0 0 26px;
+}
+
+#logo-rationale .card-grid {
+  padding-left: 6px;
+}
+
+/* A row of pictures you scroll sideways, one at a time */
+.carousel {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.slide {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  scroll-snap-align: start;
+}
+
+.iteration-number {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+/* Concept A, B, and C text with thin lines between them */
+.concept-row {
+  gap: 30px;
+  padding-left: 28px;
+}
+
+.concept-divider {
+  padding-left: 30px;
+  border-left: 2px solid var(--dark);
+}
+
+/* Final Logo page */
+.logo-grid {
+  display: flex;
+  gap: 41px;
+  padding-left: 0;
+}
+
+.logo-column {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 31px;
+  width: 631px;
+}
+
+.logo-column-small {
+  width: 322px;
+}
+
+.card-small {
+  width: 305px;
+}
+
+.logo-versions {
+  padding-left: 0;
+}
+
+.file-names {
+  flex: none;
+  width: 300px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ---------- 12. Color palette ---------- */
+
+.palette {
+  display: flex;
+  gap: 100px;
+  margin-bottom: 30px;
+}
+
+.palette-group {
+  flex: none;
+}
+
+.swatch-row {
+  display: flex;
+  gap: 9px;
+}
+
+.swatch-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.swatch {
+  box-sizing: border-box;
+  width: 157px;
+  padding: 4px 9px;
+}
+
+.swatch-large {
+  height: 286px;
+}
+
+.swatch-small {
+  height: 136px;
+}
+
+.swatch-name {
+  margin: 0;
+  font-family: "oso sans";
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 42px;
+}
+
+.swatch-small .swatch-name {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.swatch-values {
+  margin: 8px 0 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: "inclusive sans";
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.swatch-small .swatch-values {
+  margin: 0;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.swatch-purple {
+  background-color: var(--purple);
+  color: var(--cream);
+}
+
+.swatch-cream {
+  background-color: var(--cream);
+  color: var(--dark);
+}
+
+.swatch-black {
+  background-color: var(--dark);
+  color: var(--cream);
+}
+
+.swatch-green {
+  background-color: var(--green);
+  color: var(--cream);
+}
+
+.swatch-light-green {
+  border: 5px solid var(--cream);
+  background-color: var(--light-green);
+  color: var(--dark);
+}
+
+.swatch-blue {
+  background-color: var(--blue);
+  color: var(--cream);
+}
+
+.swatch-light-blue {
+  background-color: var(--light-blue);
+  color: var(--dark);
+}
+
+.swatch-orange {
+  background-color: var(--orange);
+  color: var(--cream);
+}
+
+.swatch-light-purple {
+  background-color: var(--light-purple);
+  color: var(--dark);
+}
+
+
+/* ---------- 13. Typography and brand elements ---------- */
+
+.type-sample {
+  margin: 0 0 0 0;
+  font-family: "skia CC";
+  font-size: 55px;
+  line-height: 82px;
+  letter-spacing: -0.6px;
+  color: var(--black);
+}
+
+.type-name {
+  margin: 0 0 16px 0;
+  font-family: "skia CC";
+  font-size: 28px;
+  line-height: 42px;
+  letter-spacing: -0.3px;
+  color: var(--black);
+}
+
+.icon-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.icon {
+  display: block;
+  flex: none;
+  width: 184px;
+  height: auto;
+}
+
+.icon-row .copy {
+  max-width: 353px;
+  margin: 0;
+}
+
+
+/* ---------- 14. About page ---------- */
+
+.designer {
+  display: flex;
+  align-items: flex-start;
+  gap: 39px;
+}
+
+.portrait {
+  display: block;
+  flex: none;
+  width: 227px;
+  height: 221px;
+  border-radius: 165px;
+  object-fit: cover;
+}
+
+.designer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bio {
+  max-width: 480px;
+}
+
+.source-list {
+  margin: 0 0 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source-link {
+  color: var(--black);
+}
+
+
+/* ---------- 15. Next and scroll up buttons ---------- */
+
+.page-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 40px;
+  padding-right: 13px;
+}
+
+.scroll-up {
+  display: block;
+  width: 93px;
+  height: 84px;
+  overflow: hidden;
+  background-color: var(--orange);
+  color: var(--cream);
+  font-size: 64px;
+  line-height: 100px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.next-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-width: 144px;
+  height: 58px;
+  padding: 0 14px 0 20px;
+  background-color: var(--purple);
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.next-label {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.22px;
+}
+
+.next-arrow {
+  margin-left: 14px;
+  font-family: "inclusive sans";
+  font-size: 36px;
+  font-weight: 700;
+}
+
+/* ---------- 16. Ideation & Sketches images ---------- */
+
+/* Mood boards: text and images share the same indent and width */
+#moodboards .card {
+  padding-bottom: 14px;
+}
+
+#moodboards .card .copy,
+#moodboards .card .picture {
+  width: 305px;
+  margin-left: 36px;
+}
+
+/* Keeps all three images lined up, even when the text is shorter */
+#moodboards .card .copy {
+  min-height: 205px;
+}
+
+#moodboards .card .picture {
+  height: auto;
+}
+
+/* Brainstorming: narrower text, larger image */
+#brainstorming .row {
+  gap: 46px;
+}
+
+#brainstorming .column:first-child {
+  flex: 0 0 510px;
+}
+
+#brainstorming .picture {
+  width: 637px;
+}
+
+/* Sketch sections */
+.sketch-text {
+  max-width: 600px;
+}
+
+.sketch-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  width: 1191px;
+}
+
+.sketch-strip .picture {
+  min-width: 0;
+  margin: 0;
+}
+
+.initial-strip {
+  margin-top: 45px;
+}
+
+.initial-strip .picture {
+  height: 251px;
+  width: auto;
+  object-fit: contain;
+}
+
+.thumbnail-strip {
+  margin-top: 8px;
+}
+
+.thumbnail-strip .picture:first-child {
+  width: 763px;
+}
+
+.thumbnail-strip .picture:last-child {
+  width: 428px;
+}
+
+.refined-strip {
+  margin-top: 40px;
+}
+
+.refined-strip .picture {
+  width: 733px;
+}
+
+/* ---------- Digital Roughs page (load after styles.css) ---------- */
+/* Sizes measured from the Figma screenshot (1512px wide).
+   Everything is scoped to .roughs-page so other pages don't change. */
+
+.roughs-page .page-title { padding-top: 48px; }
+.roughs-page .sub-nav { margin: 19px 0 34px 0; }
+
+.roughs-page .panel {
+  width: 1404px;
+  padding-top: 16px;
+}
+
+.roughs-page .section-title {
+  margin: 0 46px 33px 0;
+}
+
+.roughs-page #concept-development { margin-bottom: 56px; }
+.roughs-page #digital-iterations { margin-bottom: 87px; }
+.roughs-page #feedback-implementation { margin-bottom: 94px; }
+.roughs-page #iteration-3 .section-title { margin-bottom: 14px; }
+
+/* Concept carousel cards: 408 x 251 */
+.roughs-page .card-row {
+  gap: 10px;
+  width: 1244px;
+  margin-bottom: 49px;
+}
+
+.roughs-page .card-row .card {
+  flex: none;
+  width: 408px;
+  height: 251px;
+}
+
+.roughs-page .slide {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.roughs-page .slide .copy {
+  margin: 0 0 8px 20px;
+}
+
+.roughs-page .slide .picture {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  margin: 0;
+  object-fit: contain;
+}
+
+/* Concept A, B, C text */
+.roughs-page .concept-row {
+  display: grid;
+  grid-template-columns: 386px 417px 1fr;
+  align-items: stretch;
+  min-height: 463px;
+  gap: 0;
+  margin: 0;
+  padding-left: 29px;
+}
+
+.roughs-page .concept-row .column { padding-bottom: 16px; }
+.roughs-page .concept-row .copy { max-width: 350px; }
+.roughs-page .concept-row .subheading:first-child { margin-top: 0; }
+
+.roughs-page .concept-divider {
+  padding-left: 46px;
+  border-left-color: var(--purple);
+}
+
+.roughs-page .concept-divider + .concept-divider { padding-left: 57px; }
+
+/* Two-column rows */
+.roughs-page .two-up {
+  gap: 91px;
+  margin: 0;
+  padding-left: 51px;
+}
+
+.roughs-page .two-up .column {
+  flex: none;
+  width: 502px;
+}
+
+.roughs-page .two-up .copy { margin: 0; }
+
+.roughs-page .image-card {
+  width: 269px;
+  height: 223px;
+  margin-bottom: 10px;
+}
+
+.roughs-page .image-card .picture {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+
+.roughs-page .feedback-picture {
+  width: 482px;
+  height: 532px;
+  margin: 0;
+  object-fit: contain;
+}
+
+.roughs-page .two-up .feedback-text { max-width: 480px; }
+
+/* Iteration 3 pictures: all 195 tall */
+.roughs-page .section-body { padding-left: 51px; }
+.roughs-page .picture-row { gap: 29px; }
+
+.roughs-page .picture-row .picture {
+  flex: none;
+  height: 195px;
+  margin-bottom: 12px;
+  object-fit: contain;
+}
+
+.roughs-page .picture-row .grid-picture { width: 338px; }
+.roughs-page .picture-row .detail-picture { width: 198px; }
+.roughs-page .picture-row .versions-picture { width: 522px; }
+
+.roughs-page .narrow-text { max-width: 460px; }
+
+/* ---------- Anchor links and drop-down layering ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.section[id] {
+  scroll-margin-top: 24px;
+}
+
+.dropdown {
+  z-index: 10;
 }
