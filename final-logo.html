@@ -123,37 +123,172 @@
           <img class="dotted-line" src="images/Dotted_Line.svg" alt="">
         </div>
 
-        <h3 class="subheading">Primary Version</h3>
-        <div class="row logo-versions">
-          <!-- Scroll sideways to see the three primary logo layouts -->
-          <div class="carousel">
-            <img class="slide picture" src="images/Primary_Logo_1.png" alt="Primary logo in full color">
-            <img class="slide picture" src="images/Primary_Logo_2.png" alt="Primary logo, inverse colors">
-            <img class="slide picture" src="images/Primary_Logo_3.png" alt="Primary logo, black and white">
-          </div>
-          <ul class="copy file-names">
-            <li>Primary Version 01_FullColor</li>
-            <li>Primary Version 02_Inverse</li>
-            <li>Primary Version 03_Black &amp; 04_White</li>
-            <li>Primary Version 05_One_Color</li>
-          </ul>
-        </div>
+<style>
+  .logo-section,
+  .logo-section * {
+    box-sizing: border-box;
+  }
 
-        <h3 class="subheading">Secondary Version</h3>
-        <div class="row logo-versions">
-          <div class="carousel">
-            <img class="slide picture" src="images/Secondary_Logo_1.png" alt="Secondary logo in full color">
-            <img class="slide picture" src="images/Secondary_Logo_2.png" alt="Secondary logo, inverse colors">
-            <img class="slide picture" src="images/Secondary_Logo_3.png" alt="Secondary logo, black and white">
-          </div>
-          <ul class="copy file-names">
-            <li>Secondary Version 01_FullColor</li>
-            <li>Secondary Version 02_Inverse</li>
-            <li>Secondary Version 03_Black &amp; 04_White</li>
-            <li>Secondary Version 05_One_Color</li>
-          </ul>
-        </div>
-      </section>
+  .logo-section {
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .logo-section .logo-heading {
+    margin: 40px 0 20px;
+    font-size: 24px;
+    color: #5E2C45;
+  }
+
+  .logo-section .logo-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  /* Change 650px to make the logos bigger or smaller */
+  .logo-section .logo-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+  }
+
+  /* Hide the radio dots */
+  .logo-section .logo-radio {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .logo-section .logo-frame {
+    width: 100%;
+  }
+
+  .logo-section .logo-slide {
+    display: none;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .logo-section .logo-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  .logo-section .logo-next {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 82px;
+    height: 60px;
+    border-radius: 14px;
+    background: #9E5830;
+    color: #F6F0E4;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Show the matching image and button */
+  .logo-section .r1:checked ~ .logo-frame .s1,
+  .logo-section .r2:checked ~ .logo-frame .s2,
+  .logo-section .r3:checked ~ .logo-frame .s3 {
+    display: block;
+  }
+
+  .logo-section .r1:checked ~ .logo-controls .n1,
+  .logo-section .r2:checked ~ .logo-controls .n2,
+  .logo-section .r3:checked ~ .logo-controls .n3 {
+    display: flex;
+  }
+
+  .logo-section .logo-radio:focus-visible ~ .logo-controls .logo-next {
+    outline: 3px solid #5E2C45;
+    outline-offset: 2px;
+  }
+
+  .logo-section .logo-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .logo-section .logo-list li {
+    margin-bottom: 18px;
+  }
+</style>
+
+<div class="logo-section">
+
+  <!-- PRIMARY -->
+  <h3 class="logo-heading">Primary Version</h3>
+  <div class="logo-layout">
+    <div class="logo-carousel logo-primary">
+      <input type="radio" class="logo-radio r1" name="primary-logo" id="primary-1" aria-label="Primary logo, set 1 of 3" autocomplete="off" checked>
+      <input type="radio" class="logo-radio r2" name="primary-logo" id="primary-2" aria-label="Primary logo, set 2 of 3" autocomplete="off">
+      <input type="radio" class="logo-radio r3" name="primary-logo" id="primary-3" aria-label="Primary logo, set 3 of 3" autocomplete="off">
+
+      <div class="logo-frame">
+        <img class="logo-slide s1" src="images/primary-logo-1.png" alt="Primary logo in plum, teal, olive and orange on cream">
+        <img class="logo-slide s2" src="images/primary-logo-2.png" alt="Primary logo in cream on plum, teal, olive and orange">
+        <img class="logo-slide s3" src="images/primary-logo-3.png" alt="Primary logo in black on cream, cream on black, and muted tints on plum and teal">
+      </div>
+
+      <div class="logo-controls">
+        <label class="logo-next n1" for="primary-2">Next &gt;</label>
+        <label class="logo-next n2" for="primary-3">Next &gt;</label>
+        <label class="logo-next n3" for="primary-1">Next &gt;</label>
+      </div>
+    </div>
+
+    <ul class="logo-list">
+      <li>Primary Version 01_FullColor</li>
+      <li>Primary Version 02_Inverse</li>
+      <li>Primary Version 03_Black &amp; 04_White</li>
+      <li>Primary Version 05_One_Color</li>
+    </ul>
+  </div>
+
+  <!-- SECONDARY -->
+  <h3 class="logo-heading">Secondary Version</h3>
+  <div class="logo-layout">
+    <div class="logo-carousel logo-secondary">
+      <input type="radio" class="logo-radio r1" name="secondary-logo" id="secondary-1" aria-label="Secondary logo, set 1 of 3" autocomplete="off" checked>
+      <input type="radio" class="logo-radio r2" name="secondary-logo" id="secondary-2" aria-label="Secondary logo, set 2 of 3" autocomplete="off">
+      <input type="radio" class="logo-radio r3" name="secondary-logo" id="secondary-3" aria-label="Secondary logo, set 3 of 3" autocomplete="off">
+
+      <div class="logo-frame">
+        <img class="logo-slide s1" src="images/secondary-logo-1.png" alt="Secondary logo in cream on plum, olive, orange and teal">
+        <img class="logo-slide s2" src="images/secondary-logo-2.png" alt="Secondary logo in plum, olive, orange and teal on cream">
+        <img class="logo-slide s3" src="images/secondary-logo-3.png" alt="Secondary logo in black on cream, cream on black, and muted tints on plum and teal">
+      </div>
+
+      <div class="logo-controls">
+        <label class="logo-next n1" for="secondary-2">Next &gt;</label>
+        <label class="logo-next n2" for="secondary-3">Next &gt;</label>
+        <label class="logo-next n3" for="secondary-1">Next &gt;</label>
+      </div>
+    </div>
+
+    <ul class="logo-list">
+      <li>Secondary Version 01_FullColor</li>
+      <li>Secondary Version 02_Inverse</li>
+      <li>Secondary Version 03_Black &amp; 04_White</li>
+      <li>Secondary Version 05_One_Color</li>
+    </ul>
+  </div>
+
+</div>
 
       <section class="section" id="mock-up-application">
         <div class="section-title">

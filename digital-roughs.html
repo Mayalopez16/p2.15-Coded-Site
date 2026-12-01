@@ -92,39 +92,51 @@
           <img class="dotted-line" src="images/Dotted_Line.svg" alt="">
         </div>
 
-        <!-- Each card scrolls sideways to show Iteration 1 and Iteration 2 -->
-        <div class="card-row">
-          <div class="card carousel">
-            <div class="slide">
-              <p class="copy">Iteration <em class="iteration-number">1</em></p>
-              <img class="picture" src="images/Concept_A_Iteration_1.png" alt="Concept A, iteration 1">
-            </div>
-            <div class="slide">
-              <p class="copy">Iteration <em class="iteration-number">2</em></p>
-              <img class="picture" src="images/Concept_A_Iteration_2.png" alt="Concept A, iteration 2">
-            </div>
-          </div>
-          <div class="card carousel">
-            <div class="slide">
-              <p class="copy">Iteration <em class="iteration-number">1</em></p>
-              <img class="picture" src="images/Concept_B_Iteration_1.png" alt="Concept B, iteration 1">
-            </div>
-            <div class="slide">
-              <p class="copy">Iteration <em class="iteration-number">2</em></p>
-              <img class="picture" src="images/Concept_B_Iteration_2.png" alt="Concept B, iteration 2">
-            </div>
-          </div>
-          <div class="card carousel">
-            <div class="slide">
-              <p class="copy">Iteration <em class="iteration-number">1</em></p>
-              <img class="picture" src="images/Concept_C_Iteration_1.png" alt="Concept C, iteration 1">
-            </div>
-            <div class="slide">
-              <p class="copy">Iteration <em class="iteration-number">2</em></p>
-              <img class="picture" src="images/Concept_C_Iteration_2.png" alt="Concept C, iteration 2">
-            </div>
-          </div>
-        </div>
+<div class="iter-row">
+
+  <!-- Concept A -->
+  <div class="iter-card">
+    <input type="checkbox" class="iter-toggle" id="toggle-a" aria-label="Show Concept A iteration 2" autocomplete="off">
+    <p class="iter-label">Iteration <span class="iter-one">1</span><span class="iter-two">2</span></p>
+    <div class="iter-art">
+      <img class="iter-img iter-one" src="images/concept-a-1.png" alt="Concept A, iteration 1: two line sketches of a teacup formed from leaves">
+      <img class="iter-img iter-two" src="images/concept-a-2.png" alt="Concept A, iteration 2: leaf teacup inside a circular frame">
+    </div>
+    <div class="iter-controls">
+      <span class="iter-count" aria-hidden="true"><span class="count-one">1</span> | <span class="count-two">2</span></span>
+      <label class="iter-next" for="toggle-a">Next &gt;</label>
+    </div>
+  </div>
+
+  <!-- Concept B -->
+  <div class="iter-card">
+    <input type="checkbox" class="iter-toggle" id="toggle-b" aria-label="Show Concept B iteration 2" autocomplete="off">
+    <p class="iter-label">Iteration <span class="iter-one">1</span><span class="iter-two">2</span></p>
+    <div class="iter-art">
+      <img class="iter-img iter-one" src="images/concept-b-1.png" alt="Concept B, iteration 1: two sketches of a plant in a basket over mountains">
+      <img class="iter-img iter-two" src="images/concept-b-2.png" alt="Concept B, iteration 2: refined plant in a basket over mountains">
+    </div>
+    <div class="iter-controls">
+      <span class="iter-count" aria-hidden="true"><span class="count-one">1</span> | <span class="count-two">2</span></span>
+      <label class="iter-next" for="toggle-b">Next &gt;</label>
+    </div>
+  </div>
+
+  <!-- Concept C -->
+  <div class="iter-card">
+    <input type="checkbox" class="iter-toggle" id="toggle-c" aria-label="Show Concept C iteration 2" autocomplete="off">
+    <p class="iter-label">Iteration <span class="iter-one">1</span><span class="iter-two">2</span></p>
+    <div class="iter-art">
+      <img class="iter-img iter-one" src="images/concept-c-1.png" alt="Concept C, iteration 1: three sketches of a leaf cup with a sprout">
+      <img class="iter-img iter-two" src="images/concept-c-2.png" alt="Concept C, iteration 2: refined leaf teacup with a sprout">
+    </div>
+    <div class="iter-controls">
+      <span class="iter-count" aria-hidden="true"><span class="count-one">1</span> | <span class="count-two">2</span></span>
+      <label class="iter-next" for="toggle-c">Next &gt;</label>
+    </div>
+  </div>
+
+</div>
 
         <div class="row concept-row">
           <div class="column">

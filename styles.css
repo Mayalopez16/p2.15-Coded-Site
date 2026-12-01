@@ -991,3 +991,116 @@ html {
 .dropdown {
   z-index: 10;
 }
+
+
+.iter-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 64px; /* space above the Concept titles */
+}
+
+.iter-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #F6F0E4;
+  aspect-ratio: 13 / 8;
+  min-height: 260px;
+  padding: 16px 12px 12px;
+  box-sizing: border-box;
+}
+
+/* Hidden visually, still usable by keyboard */
+.iter-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.iter-label {
+  margin: 0 0 0 30px;
+  color: #000;
+}
+
+.iter-label span {
+  color: #9E5830;
+  font-weight: 700;
+}
+
+.iter-art {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+}
+
+.iter-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Which version shows */
+.iter-card .iter-two,
+.iter-toggle:checked ~ * .iter-one {
+  display: none;
+}
+
+.iter-toggle:checked ~ .iter-label .iter-two {
+  display: inline;
+}
+
+.iter-toggle:checked ~ .iter-art .iter-two {
+  display: block;
+}
+
+.iter-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 28px;
+}
+
+.iter-count {
+  color: #A9B4B4;
+}
+
+.count-one,
+.iter-toggle:checked ~ .iter-controls .count-two {
+  color: #9E5830;
+  font-weight: 700;
+}
+
+.iter-toggle:checked ~ .iter-controls .count-one {
+  color: #A9B4B4;
+  font-weight: 400;
+}
+
+.iter-next {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 84px;
+  height: 74px;
+  border-radius: 14px;
+  background: #9E5830;
+  color: #F6F0E4;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Outline for keyboard users only */
+.iter-toggle:focus-visible ~ .iter-controls .iter-next {
+  outline: 3px solid #5E2C45;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .iter-row { grid-template-columns: 1fr; }
+}
